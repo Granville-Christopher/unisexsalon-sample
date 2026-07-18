@@ -5,47 +5,49 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 bg-foreground px-4 py-20 text-background sm:px-6 sm:py-28 lg:px-8"
+      className="scroll-mt-24 bg-foreground px-5 py-24 text-background sm:px-8 sm:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn>
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-            For everyone
-          </p>
-          <h2 className="font-display mt-4 text-4xl font-bold leading-none tracking-tight text-white sm:text-5xl md:text-6xl">
-            Services
-          </h2>
-          <p className="mt-4 max-w-md text-sm text-white/60 sm:text-base">
-            One menu. No gendered sections. Message us to lock a time.
-          </p>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-primary">
+                Menu
+              </p>
+              <h2 className="font-display mt-5 text-5xl font-bold leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl">
+                Services
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-white/50 md:text-right">
+              Long, short, color, and style — one clear menu for every client.
+            </p>
+          </div>
         </FadeIn>
 
-        <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+        <ul className="mt-16 border-t border-white/12">
           {salonConfig.services.map((service, i) => {
             const index = String(i + 1).padStart(2, "0");
             return (
-              <li key={service.name}>
-                <FadeIn delay={i * 70}>
-                  <div className="flex gap-5">
+              <li key={service.name} className="border-b border-white/12">
+                <FadeIn delay={i * 50}>
+                  <div className="group grid gap-4 py-8 transition-colors duration-300 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-8 sm:py-9">
                     <span
-                      className="font-display text-2xl font-bold leading-none text-primary/80 sm:text-3xl"
+                      className="font-display text-sm font-semibold tracking-[0.12em] text-primary/90"
                       aria-hidden="true"
                     >
                       {index}
                     </span>
-                    <div className="min-w-0 flex-1 border-t border-white/15 pt-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h3 className="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                          {service.name}
-                        </h3>
-                        <p className="text-sm font-medium tracking-wide text-primary">
-                          {service.price}
-                        </p>
-                      </div>
-                      <p className="mt-2 text-sm leading-relaxed text-white/55 sm:text-base">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-white sm:text-[1.65rem]">
+                        {service.name}
+                      </h3>
+                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/48 sm:text-[0.95rem]">
                         {service.description}
                       </p>
                     </div>
+                    <p className="text-sm font-medium tracking-[0.06em] text-primary sm:text-right">
+                      {service.price}
+                    </p>
                   </div>
                 </FadeIn>
               </li>

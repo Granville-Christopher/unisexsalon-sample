@@ -17,28 +17,42 @@ export default function Hero() {
       />
 
       <div
-        className="absolute inset-0 bg-gradient-to-b from-foreground/55 via-foreground/40 to-foreground/65"
+        className="absolute inset-0 bg-gradient-to-b from-foreground/50 via-foreground/35 to-foreground/70"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(12,16,20,0.45)_100%)]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-4 pt-20 pb-16 text-center sm:px-6 lg:px-8">
-        <div className="animate-hero-in mx-auto w-full max-w-4xl">
-          <p className="font-display text-5xl font-bold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
+      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 pt-24 pb-20 text-center sm:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <p className="animate-hero-in font-display text-[clamp(3.5rem,12vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-white">
             {name}
           </p>
+
           <div
-            className="animate-hero-line mx-auto mt-6 h-px w-24 bg-primary sm:w-32"
+            className="animate-hero-line mx-auto mt-7 h-px w-16 bg-white/70 sm:mt-8 sm:w-24"
             aria-hidden="true"
           />
-          <h1 className="mx-auto mt-6 max-w-md text-base font-light leading-relaxed text-white/90 sm:text-lg md:text-xl">
+
+          <h1 className="animate-hero-in-delay mx-auto mt-7 max-w-lg text-[1.05rem] font-light leading-relaxed tracking-wide text-white/88 sm:mt-8 sm:text-xl">
             {tagline}
           </h1>
-          <div className="mt-10 flex justify-center">
-            <WhatsAppButton
-              label={hero.ctaLabel}
-              className="min-w-[11rem] rounded-none bg-primary text-white hover:bg-primary-dark"
-            />
+
+          <div className="animate-hero-in-delay mt-10 flex justify-center sm:mt-12">
+            <WhatsAppButton label={hero.ctaLabel} variant="light" />
           </div>
+        </div>
+
+        <div
+          className="animate-scroll-cue absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
+          aria-hidden="true"
+        >
+          <span className="text-[0.6rem] font-medium uppercase tracking-[0.24em] text-white/55">
+            Scroll
+          </span>
+          <span className="h-8 w-px bg-white/40" />
         </div>
       </div>
     </section>

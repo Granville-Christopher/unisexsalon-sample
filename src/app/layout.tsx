@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Syne, Figtree } from "next/font/google";
+import { Syne, Source_Sans_3 } from "next/font/google";
 import salonConfig from "@/data/salonConfig";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
@@ -11,10 +11,10 @@ const display = Syne({
   weight: ["500", "600", "700", "800"],
 });
 
-const body = Figtree({
+const body = Source_Sans_3({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const { name, seo, colors } = salonConfig;

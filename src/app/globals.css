@@ -5,12 +5,12 @@
   Change hex values in src/data/salonConfig.ts — not here — for client re-skins.
 */
 :root {
-  --salon-primary: #4a6b6c;
-  --salon-primary-dark: #365455;
-  --salon-secondary: #d2d8dc;
-  --salon-background: #e6eaed;
-  --salon-foreground: #12161a;
-  --salon-muted: #556069;
+  --salon-primary: #3a5452;
+  --salon-primary-dark: #2a3f3d;
+  --salon-secondary: #d9e0e3;
+  --salon-background: #eff2f4;
+  --salon-foreground: #0c1014;
+  --salon-muted: #5a646c;
 }
 
 @theme inline {
@@ -47,47 +47,64 @@ body {
   color: var(--salon-foreground);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   background-image:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--salon-secondary) 55%, transparent) 0%,
-      transparent 42%
+    radial-gradient(
+      ellipse 90% 55% at 100% 0%,
+      color-mix(in srgb, var(--salon-secondary) 70%, transparent),
+      transparent 55%
     ),
-    linear-gradient(
-      315deg,
-      color-mix(in srgb, var(--salon-primary) 8%, transparent) 0%,
-      transparent 38%
-    ),
-    repeating-linear-gradient(
-      -18deg,
-      transparent,
-      transparent 11px,
-      color-mix(in srgb, var(--salon-foreground) 3%, transparent) 11px,
-      color-mix(in srgb, var(--salon-foreground) 3%, transparent) 12px
+    radial-gradient(
+      ellipse 70% 45% at 0% 100%,
+      color-mix(in srgb, var(--salon-primary) 10%, transparent),
+      transparent 50%
     );
   background-attachment: fixed;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--salon-primary) 28%, transparent);
+  color: var(--salon-foreground);
 }
 
 .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
-@keyframes hero-scale-in {
+.section-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--salon-primary);
+}
+
+.section-title {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--salon-foreground);
+}
+
+@keyframes hero-reveal {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translateY(1.25rem);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes hero-line {
   from {
     transform: scaleX(0);
+    opacity: 0;
   }
   to {
     transform: scaleX(1);
+    opacity: 1;
   }
 }
 
@@ -96,27 +113,49 @@ body {
     transform: scale(1);
   }
   to {
-    transform: scale(1.06);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(4px);
   }
 }
 
 .animate-hero-in {
-  animation: hero-scale-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delay {
+  animation: hero-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .animate-hero-line {
   transform-origin: center;
-  animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  animation: hero-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
 }
 
 .animate-ken-burns {
-  animation: ken-burns 18s ease-out forwards;
+  animation: ken-burns 20s ease-out forwards;
+}
+
+.animate-scroll-cue {
+  animation: scroll-pulse 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-in,
+  .animate-hero-in-delay,
   .animate-hero-line,
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .animate-scroll-cue {
     animation: none;
   }
 }

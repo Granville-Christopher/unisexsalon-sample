@@ -116,88 +116,88 @@ export type SalonConfig = {
 const salonConfig: SalonConfig = {
   // ——— Brand ———
   name: "UNION",
-  tagline: "Unisex cuts for every head in the chair.",
+  tagline: "A unisex cut studio for every length, texture, and style.",
   about:
-    "UNION is a unisex hair studio — cuts, fades, color, and finish for women, men, and everyone in between. Same sharp standards, no gendered menu. Come as you are; leave with a cut that fits your life.",
+    "UNION is a calm, appointment-led studio for women, men, and everyone in between. We focus on precise cutting, thoughtful color, and finishes that feel intentional — never overdone. One menu. Clear pricing. Time that respects your day.",
   logoSrc: "",
 
-  // ——— Colors (cool steel — gender-neutral, not rose/sage/bronze) ———
+  // ——— Colors (refined cool studio palette) ———
   colors: {
-    primary: "#4A6B6C",
-    primaryDark: "#365455",
-    secondary: "#D2D8DC",
-    background: "#E6EAED",
-    foreground: "#12161A",
-    muted: "#556069",
+    primary: "#3A5452",
+    primaryDark: "#2A3F3D",
+    secondary: "#D9E0E3",
+    background: "#EFF2F4",
+    foreground: "#0C1014",
+    muted: "#5A646C",
   },
 
   // ——— Hero ———
   hero: {
     image:
-      "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80",
-    imageAlt: "Unisex salon interior with barber chairs and mirrors",
-    ctaLabel: "Book Your Cut",
+      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=2400&q=85",
+    imageAlt: "Bright modern salon wash station with soft natural light",
+    ctaLabel: "Reserve an Appointment",
   },
 
-  // ——— Services (unisex menu) ———
+  // ——— Services ———
   services: [
     {
-      name: "Signature Cut",
-      description: "Consultation, precision cut, and finish — shaped for how you wear it every day.",
+      name: "Unisex Cut & Style",
+      description: "Consultation, precision cut, and finish tailored to how you wear your hair.",
       price: "from $55",
     },
     {
-      name: "Skin Fade & Taper",
-      description: "Clean fades, tapers, and textured tops with a sharp, modern edge.",
+      name: "Layers & Long Hair",
+      description: "Shape, movement, and weight removal for medium to long hair.",
+      price: "from $65",
+    },
+    {
+      name: "Short Cut / Fade",
+      description: "Crops, tapers, and fades with clean detail for short styles.",
       price: "from $45",
     },
     {
-      name: "Color & Tone",
-      description: "Full color, gloss, or gray blend — tailored without a gendered price list.",
+      name: "Color & Highlights",
+      description: "Full color, balayage, gloss, or gray blend — custom for every client.",
       price: "from $95",
     },
     {
-      name: "Beard & Line-up",
-      description: "Beard shape, hot towel finish, and crisp line-ups that match your cut.",
-      price: "from $30",
-    },
-    {
-      name: "Wash & Finish",
-      description: "Clean wash, dry, and style — ready for work, weekend, or a night out.",
+      name: "Blow-dry & Styling",
+      description: "Wash, dry, and style for sleek, waves, or soft volume.",
       price: "from $40",
     },
     {
-      name: "Scalp Care",
-      description: "Deep condition and scalp treatment for healthier-looking hair, any texture.",
+      name: "Treatment & Scalp Care",
+      description: "Restorative conditioning and scalp care for healthier-looking hair.",
       price: "from $50",
     },
   ],
 
-  // ——— Gallery (mixed clientele + studio) ———
+  // ——— Gallery ———
   gallery: [
     {
-      src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80",
-      alt: "Barber giving a precise men's haircut",
+      src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=85",
+      alt: "Soft waves after a salon blow-dry and finish",
     },
     {
-      src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
-      alt: "Fresh styled waves after a salon finish",
+      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85",
+      alt: "Stylist cutting hair in a bright unisex studio",
     },
     {
-      src: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80",
-      alt: "Close-up of clippers and a clean fade",
+      src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=85",
+      alt: "Client with a fresh curly cut and style",
     },
     {
-      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
-      alt: "Stylist cutting hair in a bright studio",
+      src: "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1000&q=85",
+      alt: "Hair color application at the styling chair",
     },
     {
-      src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80",
-      alt: "Classic barber shop chairs and mirrors",
+      src: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
+      alt: "Modern salon interior with styling chairs",
     },
     {
-      src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
-      alt: "Client with a fresh curly cut",
+      src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85",
+      alt: "Stylist refining a short precision cut",
     },
   ],
 
@@ -224,16 +224,16 @@ const salonConfig: SalonConfig = {
   contact: {
     email: "christophergranville2@gmail.com",
     whatsappNumber: "2349133871053",
-    whatsappMessage: "Hi! I'd like to book a unisex cut at UNION.",
+    whatsappMessage: "Hi UNION — I'd like to reserve an appointment.",
   },
 
   // ——— SEO ———
   seo: {
-    title: "UNION | Unisex Hair Salon",
+    title: "UNION | Unisex Hair Studio",
     description:
-      "Unisex cuts, fades, color, and beard work at UNION. One studio for everyone — book on WhatsApp.",
+      "Book unisex cuts, color, and styling at UNION. A calm appointment-led studio for every length and texture — message us on WhatsApp.",
     ogImage:
-      "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=85",
     siteUrl: "https://example.com",
   },
 
@@ -249,7 +249,7 @@ const salonConfig: SalonConfig = {
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Gallery", href: "#gallery" },
-    { label: "Hours", href: "#hours" },
+    { label: "Visit", href: "#hours" },
     { label: "Contact", href: "#contact" },
   ],
 };

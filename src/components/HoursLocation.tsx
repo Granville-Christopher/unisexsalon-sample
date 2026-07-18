@@ -7,33 +7,31 @@ export default function HoursLocation() {
   return (
     <section
       id="hours"
-      className="scroll-mt-20 bg-secondary/70 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="scroll-mt-24 bg-secondary/55 px-5 py-24 sm:px-8 sm:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn>
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-            Visit
-          </p>
-          <h2 className="font-display mt-4 text-4xl font-bold leading-none tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <p className="section-label">Visit</p>
+          <h2 className="section-title mt-5 text-5xl sm:text-6xl md:text-7xl">
             Hours & Location
           </h2>
-          <p className="mt-4 max-w-md text-muted">
-            Open chairs for walk-ins when we can — booking ahead is best.
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
+            Appointments preferred. Walk-ins welcome when the books allow.
           </p>
         </FadeIn>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div className="mt-16 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <FadeIn>
-            <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
               Business hours
             </h3>
-            <dl className="mt-6 space-y-0">
+            <dl className="mt-7">
               {hours.map((row) => (
                 <div
                   key={row.day}
-                  className="flex items-baseline justify-between gap-4 border-b border-foreground/10 py-3.5 text-sm sm:text-base"
+                  className="flex items-baseline justify-between gap-6 border-b border-foreground/10 py-3.5 text-sm sm:text-[0.95rem]"
                 >
-                  <dt className="font-medium uppercase tracking-[0.08em] text-foreground">
+                  <dt className="font-medium tracking-[0.04em] text-foreground">
                     {row.day}
                   </dt>
                   <dd className="text-right text-muted">{row.hours}</dd>
@@ -41,11 +39,11 @@ export default function HoursLocation() {
               ))}
             </dl>
 
-            <div className="mt-10">
-              <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            <div className="mt-12">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
                 Address
               </h3>
-              <address className="mt-3 not-italic leading-relaxed text-muted">
+              <address className="mt-4 not-italic leading-relaxed text-muted">
                 <p>{location.addressLine1}</p>
                 <p>{location.addressLine2}</p>
               </address>
@@ -53,11 +51,11 @@ export default function HoursLocation() {
           </FadeIn>
 
           <FadeIn delay={120}>
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-foreground/5 lg:aspect-auto lg:min-h-[24rem]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-foreground/5 lg:aspect-auto lg:min-h-[26rem]">
               <iframe
                 title={`Map showing ${salonConfig.name}`}
                 src={location.mapEmbedUrl}
-                className="absolute inset-0 h-full w-full border-0 grayscale-[30%]"
+                className="absolute inset-0 h-full w-full border-0 grayscale-[40%] contrast-[1.05]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
