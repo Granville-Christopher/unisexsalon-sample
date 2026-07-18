@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/*
+  Brand colors are injected as CSS variables from salonConfig (see layout.tsx).
+  Change hex values in src/data/salonConfig.ts — not here — for client re-skins.
+*/
+:root {
+  --salon-primary: #4a6b6c;
+  --salon-primary-dark: #365455;
+  --salon-secondary: #d2d8dc;
+  --salon-background: #e6eaed;
+  --salon-foreground: #12161a;
+  --salon-muted: #556069;
+}
+
+@theme inline {
+  --color-primary: var(--salon-primary);
+  --color-primary-dark: var(--salon-primary-dark);
+  --color-secondary: var(--salon-secondary);
+  --color-background: var(--salon-background);
+  --color-foreground: var(--salon-foreground);
+  --color-muted: var(--salon-muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--salon-background);
+  color: var(--salon-foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--salon-secondary) 55%, transparent) 0%,
+      transparent 42%
+    ),
+    linear-gradient(
+      315deg,
+      color-mix(in srgb, var(--salon-primary) 8%, transparent) 0%,
+      transparent 38%
+    ),
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 11px,
+      color-mix(in srgb, var(--salon-foreground) 3%, transparent) 11px,
+      color-mix(in srgb, var(--salon-foreground) 3%, transparent) 12px
+    );
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes hero-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-in {
+  animation: hero-scale-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-line {
+  transform-origin: center;
+  animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.animate-ken-burns {
+  animation: ken-burns 18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in,
+  .animate-hero-line,
+  .animate-ken-burns {
+    animation: none;
+  }
+}
